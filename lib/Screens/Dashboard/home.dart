@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:rto_driving_license/Screens/Dashboard/Exam.dart';
 import 'package:rto_driving_license/Screens/Dashboard/question.dart';
 import 'package:rto_driving_license/Widgets/App%20Colors/AppColors.dart';
 import 'package:rto_driving_license/Widgets/Custom%20Appbar/custom_appbar.dart';
@@ -30,23 +31,32 @@ class _HomeState extends State<Home> {
             final cards = [
               {
                 'title': 'Question Bank',
-                'description': 'List of questions & answers and meaning of road signs'
+                'description':
+                    'List of questions & answers and meaning of road signs',
+                'image': 'assets/book.png',
               },
               {
                 'title': 'Practice',
-                'description': 'Practice your knowledge without worrying about time'
+                'description':
+                    'Practice your knowledge without worrying about time',
+                'image': 'assets/practice.png',
               },
               {
                 'title': 'Exam',
-                'description': 'Exam with time and questions like actual RTO test'
+                'description':
+                    'Exam with time and questions like actual RTO test',
+                'image': 'assets/exam.png',
               },
               {
                 'title': 'Driving Schools',
-                'description': 'Search and connect with driving schools near you'
+                'description':
+                    'Search and connect with driving schools near you',
+                'image': 'assets/driving.png',
               },
               {
                 'title': 'Settings & Help',
-                'description': 'Language, help, RTO forms and more'
+                'description': 'Language, help, RTO forms and more',
+                'image': 'assets/settings.png',
               },
             ];
 
@@ -61,6 +71,13 @@ class _HomeState extends State<Home> {
                     ),
                   );
                 }
+                if (index == 1) {
+
+                }
+
+                if (index == 2) {
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => Exam()));
+                }
               },
               child: Card(
                 elevation: 2,
@@ -73,7 +90,11 @@ class _HomeState extends State<Home> {
                     children: [
                       Expanded(
                         flex: 4,
-                        child: Image.asset('assets/logo.png', fit: BoxFit.contain),
+                        child: Image.asset(
+                          height: 50,width: 50,
+                          cards[index]['image']!,
+                          fit: BoxFit.contain,
+                        ),
                       ),
                       SizedBox(height: 10),
                       Text(
