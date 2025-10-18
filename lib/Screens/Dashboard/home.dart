@@ -3,6 +3,9 @@ import 'package:rto_driving_license/Screens/Dashboard/Exam.dart';
 import 'package:rto_driving_license/Screens/Dashboard/question.dart';
 import 'package:rto_driving_license/Widgets/App%20Colors/AppColors.dart';
 import 'package:rto_driving_license/Widgets/Custom%20Appbar/custom_appbar.dart';
+import '../Practice/practice.dart';
+import '../Process Of License/processOfLicense.dart';
+import '../RTO Offices/rto_offices.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -20,7 +23,7 @@ class _HomeState extends State<Home> {
       body: Padding(
         padding: const EdgeInsets.all(8.0),
         child: GridView.builder(
-          itemCount: 5,
+          itemCount: 6,
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
             crossAxisSpacing: 8,
@@ -48,21 +51,26 @@ class _HomeState extends State<Home> {
                 'image': 'assets/exam.png',
               },
               {
-                'title': 'Driving Schools',
+                'title': 'RTO Offices',
                 'description':
-                    'Search and connect with driving schools near you',
+                    'Check RTO Offices in State Capital',
                 'image': 'assets/driving.png',
               },
               {
-                'title': 'Settings & Help',
-                'description': 'Language, help, RTO forms and more',
+                'title': 'Statistics',
+                'description':
+                'Search and connect with driving schools near you',
+                'image': 'assets/driving.png',
+              },
+              {
+                'title': 'Process of Driving License',
+                'description': 'New license, Renewal License',
                 'image': 'assets/settings.png',
               },
             ];
 
             return GestureDetector(
               onTap: () {
-                // Navigate to the Question Bank screen when the "Question Bank" card is tapped
                 if (index == 0) {
                   Navigator.push(
                     context,
@@ -72,11 +80,19 @@ class _HomeState extends State<Home> {
                   );
                 }
                 if (index == 1) {
-
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => Practice(),));
                 }
-
                 if (index == 2) {
                   Navigator.push(context, MaterialPageRoute(builder: (context) => Exam()));
+                }
+                if (index == 3) {
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => RtoOffices()));
+                }
+                if (index == 4) {
+
+                }
+                if (index == 5) {
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => Processoflicense()));
                 }
               },
               child: Card(

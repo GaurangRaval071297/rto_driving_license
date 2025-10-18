@@ -37,13 +37,19 @@ class RTOApp extends StatelessWidget {
         textTheme: const TextTheme(
           bodyLarge: TextStyle(fontSize: 16, color: AppColors.textPrimary),
           bodyMedium: TextStyle(fontSize: 14, color: AppColors.textSecondary),
-          titleLarge: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+          titleLarge: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+            color: AppColors.textPrimary,
+          ),
         ),
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
             foregroundColor: Colors.white,
             backgroundColor: AppColors.primary,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           ),
         ),

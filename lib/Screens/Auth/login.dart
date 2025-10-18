@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 import 'package:rto_driving_license/Screens/Auth/register.dart';
 import 'package:rto_driving_license/Screens/Dashboard/home.dart';
 import 'package:rto_driving_license/Widgets/Custom%20Button/custom_button.dart';
@@ -14,101 +17,64 @@ class Login extends StatefulWidget {
 }
 
 class _LoginState extends State<Login> {
-  TextEditingController mobile = TextEditingController();
+  TextEditingController email = TextEditingController();
+  TextEditingController pass = TextEditingController();
   final _formkey = GlobalKey<FormState>();
-
-  final List<String> states = [
-    'Andaman and Nicobar Islands',
-    'Andhra Pradesh',
-    'Arunachal Pradesh',
-    'Assam',
-    'Bihar',
-    'Chandigarh',
-    'Chhattisgarh',
-    'Dadra and Nagar Haveli',
-    'Daman and Diu',
-    'Delhi',
-    'Goa',
-    'Gujarat',
-    'Haryana',
-    'Himachal Pradesh',
-    'Jammu and Kashmir',
-    'Jharkhand',
-    'Karnataka',
-    'Kerala',
-    'Madhya Pradesh',
-    'Maharashtra',
-    'Manipur',
-    'Meghalaya',
-    'Mizoram',
-    'Nagaland',
-    'Odisha',
-    'Puducherry',
-    'Punjab',
-    'Rajasthan',
-    'Sikkim',
-    'Tamil Nadu',
-    'Telangana',
-    'Tripura',
-    'Uttar Pradesh',
-    'Uttarakhand',
-    'West Bengal',
-  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      resizeToAvoidBottomInset: true,
-      body: Form(
-        key: _formkey,
-        child: SafeArea(
-          child: SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(12, 12, 12, 12),
+      appBar: AppBar(
+        title: Text('RTO Login', style: TextStyle(color: Colors.black)),
+        centerTitle: true,
+        backgroundColor: Colors.white,
+      ),
+      body: SingleChildScrollView(
+        child: Form(
+          key: _formkey,
+          child: Center(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const SizedBox(height: 25),
-                Image.asset('assets/logo.png', height: 150, width: 150),
-                const SizedBox(height: 20),
-
-                CustomTextfield(
-                  controller: mobile,
-                  hintText: 'Select State',
-                  keyboardType: TextInputType.none,
-                  readOnly: true,
-                  sufFixIcon: const Icon(Icons.arrow_drop_down),
-                  onTap: () => openCard(context),
-                ),
-
-                const SizedBox(height: 20),
-                CustomButton(
-                  onPressed: () {
-                    if (_formkey.currentState!.validate()) {
-                      Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(builder: (context) => Permission()),
-                      );
-                    } else {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('Something went wrong')),
-                      );
-                    }
-                  },
-                  child: const Text(
-                    'Login',
-                    style: TextStyle(color: Colors.white),
+                SizedBox(height: 50),
+                Image.asset('assets/logo.png'),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+                  child: CustomTextfield(
+                    controller: email,
+                    keyboardType: TextInputType.emailAddress,
+                    preFixIcon: Icon(Icons.email),
+                    hintText: 'Enter Email Address',
                   ),
                 ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+                  child: CustomTextfield(
+                    controller: pass,
+                    keyboardType: TextInputType.visiblePassword,
+                    preFixIcon: Icon(Icons.password),
+                    hintText: 'Enter Password',
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+                  child: CustomButton(
+                    onPressed: () {
+                      String e = email.text.toString();
+                      String p = pass.text.toString();
+                      login(e, p);
+                    },
+                    child: Text('Login'),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+                  child: CustomButton(
+                    onPressed: () {
+                      Navigator.push(context, MaterialPageRoute(builder: (context) => Register(),));
+                    },
+                    child: Text("Don't have an account? Register"),
+                  ),
 
-                SizedBox(height: 20),
-                CustomButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => Register()),
-                    );
-                  },
-                  child: Text("Don't have any account? Register"),
                 ),
               ],
             ),
@@ -118,29 +84,21 @@ class _LoginState extends State<Login> {
     );
   }
 
-  void openCard(BuildContext context) {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.white,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (context) {
-        return ListView.builder(
-          itemCount: states.length,
-          itemBuilder: (context, index) {
-            return ListTile(
-              title: Text(states[index]),
-              onTap: () {
-                setState(() {
-                  mobile.text = states[index];
-                });
-                Navigator.pop(context);
-              },
-            );
-          },
-        );
-      },
+  login(var mail, var password) async {
+    var url = Uri.parse("https://prakrutitech.xyz/gaurang/gr_login_user.php");
+    var resp = await http.post(
+      url,
+      body: {"email": mail, "password": password},
     );
+    var data = jsonDecode(resp.body);
+    if (data == 0) {
+      print("Login Fail");
+    } else {
+      print("Login Success");
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => Home()),
+      );
+    }
   }
 }
